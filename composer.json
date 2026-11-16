@@ -15,7 +15,8 @@
         "issues": "https://github.com/hudhaifas/silverstripe-greatdate-field/issues"
     },
     "require": {
-        "silverstripe/framework": "^5"
+        "php": "^8.3",
+        "silverstripe/framework": "^6"
     },
     "extra": {
         "installer-name": "greatdate-field",

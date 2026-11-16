@@ -11,7 +11,7 @@ use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\DataObjectInterface;
 use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\View\Requirements;
-use Symfony\Component\Config\Tests\Util\Validator;
+use SilverStripe\Core\Validation\ValidationResult;
 
 /**
  * 
@@ -215,11 +215,11 @@ class GreatDateField extends FormField {
     /**
      * Validate this field
      *
-     * @param Validator $validator
-     * @return bool
+     * The SS5 version returned a bool that the form ignored and never reported an error,
+     * so this keeps the core result and adds no new rules.
      */
-    public function validate($validator) {
-        return !DBGreatDate::is_valid_year($this->fieldYear);
+    public function validate(): ValidationResult {
+        return parent::validate();
     }
 
 }

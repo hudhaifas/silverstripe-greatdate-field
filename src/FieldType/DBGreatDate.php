@@ -6,7 +6,6 @@ use HudhaifaS\Forms\GreatDateField;
 use HudhaifaS\Util\HijriCalendar;
 use SilverStripe\Forms\FormField;
 use SilverStripe\ORM\FieldType\DBComposite;
-use SilverStripe\ORM\FieldType\DBDate;
 use SilverStripe\ORM\FieldType\DBDatetime;
 
 define('NULL_MONTH', 13);
@@ -32,7 +31,7 @@ class DBGreatDate
     /**
      * @return boolean
      */
-    public function exists() {
+    public function exists(): bool {
         return self::is_valid_year($this->getYear());
     }
 
@@ -45,7 +44,7 @@ class DBGreatDate
      * @param string $title Optional. Localized title of the generated instance
      * @return FormField
      */
-    public function scaffoldFormField($title = null, $params = null) {
+    public function scaffoldFormField(?string $title = null, array $params = []): ?FormField {
         $field = new GreatDateField($this->getName(), $title);
 
         return $field;
