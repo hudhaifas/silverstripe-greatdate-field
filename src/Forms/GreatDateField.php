@@ -3,7 +3,6 @@
 namespace HudhaifaS\Forms;
 
 use HudhaifaS\FieldType\DBGreatDate;
-use HudhaifaS\Util\HijriCalendar;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FormField;
 use SilverStripe\Forms\NumericField;
@@ -145,19 +144,8 @@ class GreatDateField extends FormField {
         $monthValue = $this->fieldMonth->dataValue();
         $dayValue = $this->fieldDay->dataValue();
 
-        $calendarValue = $this->fieldCalendar->dataValue();
-        if ($calendarValue == 'Hijri') {
-            $hasMonth = DBGreatDate::is_valid_month($monthValue);
-            $hasDay = DBGreatDate::is_valid_day($dayValue);
-
-            list($monthValue, $dayValue, $yearValue) = HijriCalendar::hijriToGregorian(
-                            $hasMonth ? $monthValue : 6, // if no month use the 6th month (mid of the year)
-                            $hasDay ? $dayValue : 15, // if no day use the 15th day (mid of the month)
-                            $yearValue
-            );
-            $monthValue = $hasMonth ? $monthValue : null;
-            $dayValue = $hasDay ? $dayValue : null;
-        }
+        list($yearValue, $monthValue, $dayValue) = DBGreatDate::gregorian_components(
+                        $yearValue, $monthValue, $dayValue, $this->fieldCalendar->dataValue());
 
         if ($dataObject->hasMethod("set$fieldName")) {
             $dataObject->$fieldName = DBField::create_field('DBGreatDate', [

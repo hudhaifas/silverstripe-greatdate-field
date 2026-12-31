@@ -401,11 +401,32 @@ class DBGreatDate
         return $today;
     }
 
-    public static function create_great_date($year, $month = NULL_MONTH, $day = NULL_DAY) {
+    public static function gregorian_components($yearValue, $monthValue, $dayValue, $calendarValue) {
+        if ($calendarValue == 'Hijri') {
+            $hasMonth = self::is_valid_month($monthValue);
+            $hasDay = self::is_valid_day($dayValue);
+
+            list($monthValue, $dayValue, $yearValue) = HijriCalendar::hijriToGregorian(
+                            $hasMonth ? $monthValue : 6, // if no month use the 6th month (mid of the year)
+                            $hasDay ? $dayValue : 15, // if no day use the 15th day (mid of the month)
+                            $yearValue
+            );
+            $monthValue = $hasMonth ? $monthValue : null;
+            $dayValue = $hasDay ? $dayValue : null;
+        }
+
+        return [$yearValue, $monthValue, $dayValue];
+    }
+
+    public static function create_great_date($year, $month = NULL_MONTH, $day = NULL_DAY, $calendar = 'Gregorian') {
         $date = new DBGreatDate();
 
         if (is_string($year)) {
             list($year, $month, $day) = array_pad(explode('/', $year, 3), 3, null);
+        }
+
+        if (self::is_valid_year($year)) {
+            list($year, $month, $day) = self::gregorian_components($year, $month, $day, $calendar);
         }
 
         $date->setYear($year);
