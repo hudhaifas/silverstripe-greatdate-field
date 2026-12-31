@@ -28,11 +28,15 @@ class HijriCalendar {
     }
 
     static function gregorianToHijri($month, $day, $year) {
-        return self::jdToHijri(cal_to_jd(CAL_GREGORIAN, $month, $day, $year));
+        $date = self::jdToHijri(cal_to_jd(CAL_GREGORIAN, $month, $day, $year));
+        if ($date['Year'] <= 0) {
+            $date['Year']--; // Civil dates have no year zero.
+        }
+        return $date;
     }
 
     static function hijriToGregorian($m, $d, $y) {
-        return explode('/', jdtogregorian(self::hijriToJulian($m, $d, $y)));
+        return explode('/', jdtogregorian(self::hijriToJulian($m, $d, $y < 0 ? $y + 1 : $y)));
     }
 
     /**
